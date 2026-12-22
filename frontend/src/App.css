@@ -1,0 +1,408 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --void: #050a0f;
+  --abyss: #091520;
+  --glass: rgba(14, 30, 44, 0.56);
+  --glass-high: rgba(22, 48, 69, 0.72);
+  --ink: #eaf6ff;
+  --ink-dim: #7fa0b5;
+  --cyan: #38f2ff;
+  --teal: #18d4a6;
+  --amber: #ffbe55;
+  --rose: #ff6b8b;
+  --hairline: rgba(148, 224, 255, 0.14);
+  --hairline-strong: rgba(56, 242, 255, 0.38);
+  --ease: cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 70% 50% at 15% -5%, rgba(24, 212, 166, 0.18), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 88% 18%, rgba(56, 242, 255, 0.16), transparent 62%),
+    radial-gradient(ellipse 80% 60% at 50% 105%, rgba(16, 78, 118, 0.38), transparent 65%),
+    linear-gradient(180deg, var(--void) 0%, var(--abyss) 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(148, 224, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 224, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle at 50% 25%, #000 20%, transparent 82%);
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2.5rem, 980px);
+  margin-inline: auto;
+  padding-block: 3.5rem 6rem;
+}
+
+header {
+  position: relative;
+  padding: 2.75rem 3rem;
+  margin-bottom: 2.5rem;
+  border-radius: 36px;
+  background:
+    linear-gradient(135deg, rgba(56, 242, 255, 0.09), rgba(24, 212, 166, 0.03) 55%, transparent),
+    var(--glass);
+  backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+}
+
+header::before {
+  content: 'LIVE MATRIX';
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 1.1rem;
+}
+
+header::after {
+  content: '';
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  right: -90px;
+  top: -120px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(56, 242, 255, 0.24), transparent 70%);
+  pointer-events: none;
+}
+
+header h1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.8rem, 7vw, 5.25rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  max-width: 14ch;
+  background: linear-gradient(120deg, #ffffff 10%, var(--cyan) 62%, var(--teal) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+header p {
+  margin-top: 1.15rem;
+  max-width: 54ch;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--ink-dim);
+}
+
+section {
+  position: relative;
+  padding: 2.25rem 2.5rem;
+  margin-bottom: 1.75rem;
+  border-radius: 32px;
+  background: var(--glass);
+  backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid var(--hairline);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 64px -24px rgba(0, 0, 0, 0.72);
+}
+
+section h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 1.6rem;
+}
+
+section h2::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--cyan);
+  box-shadow: 0 0 14px var(--cyan);
+  flex-shrink: 0;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-top: 0.65rem;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.95rem 1.15rem;
+  border-radius: 18px;
+  border: 1px solid var(--hairline);
+  background: rgba(5, 13, 21, 0.72);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  outline: none;
+  transition: border-color 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(127, 160, 181, 0.55);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--hairline-strong);
+  background: rgba(9, 24, 38, 0.92);
+  box-shadow: 0 0 0 4px rgba(56, 242, 255, 0.12);
+}
+
+input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+textarea {
+  min-height: 116px;
+  resize: vertical;
+}
+
+select {
+  cursor: pointer;
+}
+
+select option {
+  background: var(--abyss);
+  color: var(--ink);
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.35rem;
+  margin-top: 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: linear-gradient(135deg, rgba(56, 242, 255, 0.18), rgba(24, 212, 166, 0.12));
+  color: var(--ink);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  border-color: var(--cyan);
+  box-shadow: 0 10px 28px -8px rgba(56, 242, 255, 0.45);
+}
+
+button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+form button {
+  margin-top: 1.25rem;
+  padding: 1rem 1.6rem;
+  border-color: transparent;
+  background: linear-gradient(95deg, var(--cyan), var(--teal));
+  color: #03131b;
+}
+
+form button:hover {
+  box-shadow: 0 14px 36px -8px rgba(24, 212, 166, 0.55);
+}
+
+.tarefa {
+  position: relative;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1rem;
+  border-radius: 26px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), transparent 45%),
+    var(--glass-high);
+  border: 1px solid var(--hairline);
+  transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
+}
+
+.tarefa:hover {
+  transform: translateY(-3px);
+  border-color: var(--hairline-strong);
+  box-shadow: 0 22px 48px -22px rgba(0, 0, 0, 0.85);
+}
+
+.tarefa h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 0.55rem;
+}
+
+.tarefa p {
+  font-size: 0.9rem;
+  line-height: 1.68;
+  color: var(--ink-dim);
+  margin-bottom: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.tarefa span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: rgba(56, 242, 255, 0.1);
+  color: var(--cyan);
+  border: 1px solid rgba(56, 242, 255, 0.28);
+}
+
+.tarefa button {
+  margin-right: 0.55rem;
+}
+
+.tarefa button:last-child {
+  background: rgba(255, 107, 139, 0.1);
+  border-color: rgba(255, 107, 139, 0.32);
+  color: var(--rose);
+}
+
+.tarefa button:last-child:hover {
+  background: rgba(255, 107, 139, 0.22);
+  border-color: var(--rose);
+  box-shadow: 0 10px 26px -10px rgba(255, 107, 139, 0.5);
+}
+
+.tarefa input,
+.tarefa textarea {
+  margin-top: 0.55rem;
+}
+
+.tarefa > div > h3 {
+  color: var(--teal);
+  margin-bottom: 0.85rem;
+}
+
+.tarefa.pendente {
+  box-shadow: inset 3px 0 0 var(--amber);
+}
+
+.tarefa.pendente span {
+  background: rgba(255, 190, 85, 0.12);
+  border-color: rgba(255, 190, 85, 0.35);
+  color: var(--amber);
+}
+
+.tarefa.concluida {
+  opacity: 0.78;
+  box-shadow: inset 3px 0 0 var(--teal);
+  background:
+    linear-gradient(135deg, rgba(24, 212, 166, 0.09), transparent 65%),
+    rgba(10, 26, 36, 0.65);
+}
+
+.tarefa.concluida h3 {
+  color: var(--teal);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: rgba(24, 212, 166, 0.55);
+}
+
+.tarefa.concluida span {
+  background: rgba(24, 212, 166, 0.14);
+  border-color: rgba(24, 212, 166, 0.35);
+  color: var(--teal);
+}
+
+.tarefa.concluida p {
+  color: rgba(164, 214, 203, 0.72);
+}
+
+section > p {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8125rem;
+  color: var(--ink-dim);
+  padding: 1.25rem 1.4rem;
+  border-radius: 20px;
+  border: 1px dashed var(--hairline);
+  background: rgba(5, 13, 21, 0.35);
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: min(100% - 1.25rem, 980px);
+    padding-block: 1.5rem 3.5rem;
+  }
+
+  header,
+  section {
+    padding: 1.45rem 1.25rem;
+    border-radius: 24px;
+  }
+
+  .tarefa {
+    padding: 1.25rem;
+    border-radius: 20px;
+  }
+
+  .tarefa button {
+    width: 100%;
+    margin-right: 0;
+  }
+}
